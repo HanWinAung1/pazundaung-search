@@ -1,0 +1,75 @@
+/* ---------------------------------------------------------------
+   Design direction: a township business directory rendered as a
+   physical record ledger — file tabs, ink stamps, dotted leader
+   rows for data fields, monospace for numbers. Grounded in the
+   subject: a printed Yangon township directory, not a generic
+   search UI.
+   ----------------------------------------------------------------
+   Palette
+     --ink      #14262A   deep ledger-cover navy (headers, text)
+     --paper    #E7E0CF   aged directory paper (page background)
+     --paper-lo #DCD3BC   slightly darker paper (card wells)
+     --brass    #B8863C   stamp / accent gold (active states)
+     --stamp    #A83C2E   ink-stamp red (ratings, emphasis)
+     --line     #C9BFA0   hairline dividers
+   Type
+     Display/UI (Latin): Space Grotesk
+     Burmese:            Noto Sans Myanmar
+     Data / numbers:      IBM Plex Mono
+   ------------------------------------------------------------- */
+
+:root {
+  --ink: #14262a;
+  --paper: #e7e0cf;
+  --paper-lo: #dcd3bc;
+  --brass: #b8863c;
+  --stamp: #a83c2e;
+  --line: #c9bfa0;
+
+  --font-ui: "Space Grotesk", "Noto Sans Myanmar", sans-serif;
+  --font-mm: "Noto Sans Myanmar", "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+/* subtle paper grain via layered gradients, no image asset needed */
+body {
+  background-image: radial-gradient(
+      circle at 20% 10%,
+      rgba(20, 38, 42, 0.03),
+      transparent 40%
+    ),
+    radial-gradient(circle at 80% 60%, rgba(20, 38, 42, 0.025), transparent 45%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

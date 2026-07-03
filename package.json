@@ -1,0 +1,21 @@
+{
+  "name": "pazundaung-search",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "create-index": "node scripts/create-index.js",
+    "ingest": "node scripts/ingest.js"
+  },
+  "dependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.2.0",
+    "csv-parse": "^5.5.6"
+  }
+}

@@ -1,0 +1,31 @@
+version: "3.8"
+
+# Single-node OpenSearch for the Pazundaung directory.
+# Security plugin is disabled here on purpose — we don't expose this
+# port to the internet directly. Nginx (in front of it) handles HTTPS
+# + basic auth, and only your Vercel serverless function ever calls it.
+# See ../README.md for the Nginx config that goes in aaPanel.
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:2.15.0
+    container_name: pazundaung-opensearch
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - "OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m"
+      - bootstrap.memory_lock=true
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    ports:
+      # Bind to localhost only — Nginx on the host proxies to this.
+      # Do NOT publish this as 0.0.0.0:9200 on a public server.
+      - "127.0.0.1:9200:9200"
+
+volumes:
+  opensearch-data:
